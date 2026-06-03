@@ -37,7 +37,7 @@ function HeroVideoBackground({ scale }: { scale: MotionValue<number> }) {
         src={poster}
         alt=""
         aria-hidden
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-top"
         fetchPriority="high"
       />
 
@@ -46,7 +46,7 @@ function HeroVideoBackground({ scale }: { scale: MotionValue<number> }) {
           {/* فيديو 16:9 أصلي — cover بدون تكبير مبالغ */}
           <iframe
             title="خلفية صالون الحلاقة"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-full min-w-[177.78vh] -translate-x-1/2 -translate-y-1/2"
+            className="pointer-events-none absolute top-0 left-1/2 h-[56.25vw] min-h-full w-full min-w-[177.78vh] -translate-x-1/2"
             src={heroVideoSrc(HERO_VIDEO_ID)}
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -54,9 +54,8 @@ function HeroVideoBackground({ scale }: { scale: MotionValue<number> }) {
         </div>
       )}
 
-      <div className="absolute inset-0 bg-black/25" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background via-background/80 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-background via-background/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background/90 to-transparent" />
     </motion.div>
   );
 }
