@@ -1,6 +1,7 @@
 /** معرّفات فيديوهات يوتيوب عامة ومتاحة للتضمين */
 
-export const HERO_VIDEO_ID = "F3wpEr_StiA";
+/** فيديو قصير مناسب كخلفية (حلاقة / تحويل مظهر) */
+export const HERO_VIDEO_ID = "b_qlX8TxEM8";
 
 export const galleryVideos = [
   { id: "b_qlX8TxEM8", title: "تحويل مظهر كامل" },
