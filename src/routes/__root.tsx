@@ -67,7 +67,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "صالون النخبة — حجز مواعيد الحلاقة" },
       { name: "description", content: "احجز موعدك في صالون النخبة أونلاين، شاهد حالة المحل مباشرة، تواصل مع الحلاقين." },
       { property: "og:title", content: "صالون النخبة" },

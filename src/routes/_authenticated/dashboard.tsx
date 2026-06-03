@@ -47,10 +47,10 @@ function Dashboard() {
   return (
     <div dir="rtl" className="min-h-screen bg-background">
       <header className="border-b border-border bg-card/50 backdrop-blur sticky top-0 z-30">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Scissors className="size-6 text-gold" />
-            <span className="font-bold gradient-gold-text text-xl">لوحة التحكم</span>
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-3 sm:py-4 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Scissors className="size-5 sm:size-6 text-gold shrink-0" />
+            <span className="font-bold gradient-gold-text text-lg sm:text-xl truncate">لوحة التحكم</span>
           </div>
           <Button variant="outline" size="sm" onClick={logout}>
             <LogOut className="ml-1 size-4" /> خروج
@@ -58,8 +58,8 @@ function Dashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-6 py-8 space-y-6">
-        <div className="grid md:grid-cols-4 gap-4">
+      <main className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 space-y-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard icon={Calendar} label="حجوزات قيد الانتظار" value={pending} />
           <StatCard icon={Clock} label="حجوزات اليوم" value={todayCount} />
           <StatCard icon={Users} label="الزبائن الحاليين" value={data.status.current_customers} />
@@ -67,10 +67,16 @@ function Dashboard() {
         </div>
 
         <Tabs defaultValue="bookings">
-          <TabsList>
-            <TabsTrigger value="bookings">الحجوزات</TabsTrigger>
-            <TabsTrigger value="status">حالة المحل</TabsTrigger>
-            <TabsTrigger value="hours">أوقات الدوام</TabsTrigger>
+          <TabsList className="w-full h-auto flex flex-wrap gap-1 p-1">
+            <TabsTrigger value="bookings" className="flex-1 min-w-[5.5rem] text-xs sm:text-sm px-2 sm:px-3">
+              الحجوزات
+            </TabsTrigger>
+            <TabsTrigger value="status" className="flex-1 min-w-[5.5rem] text-xs sm:text-sm px-2 sm:px-3">
+              حالة المحل
+            </TabsTrigger>
+            <TabsTrigger value="hours" className="flex-1 min-w-[5.5rem] text-xs sm:text-sm px-2 sm:px-3">
+              أوقات الدوام
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="bookings">

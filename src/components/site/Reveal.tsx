@@ -12,7 +12,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ delay }}
       variants={variants}
     >

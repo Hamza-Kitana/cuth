@@ -32,7 +32,7 @@ function HomePage() {
   const onBook = () => setBookOpen(true);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Navbar onBook={onBook} />
       <Hero onBook={onBook} />
       <About />

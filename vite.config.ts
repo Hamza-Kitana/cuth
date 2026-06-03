@@ -26,7 +26,7 @@ export default defineConfig({
         prerender: {
           enabled: true,
           crawlLinks: true,
-          pages: ["/", "/auth", "/dashboard"],
+          pages: ["/", "/gallery", "/prices", "/auth", "/dashboard"],
         },
       },
       importProtection: {

@@ -65,14 +65,25 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-arabic);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   h1,h2,h3 { font-family: var(--font-arabic); letter-spacing: -0.01em; }
+}
+
+@utility safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @utility text-gold {
@@ -97,8 +108,63 @@
   transform-style: preserve-3d;
 }
 
+.gallery-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gallery-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes spin-slow { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
 @keyframes pulse-soft { 0%,100% { opacity:.6 } 50% { opacity:1 } }
 @keyframes float-y { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-12px);} }
 @utility animate-spin-slow { animation: spin-slow 14s linear infinite; }
 @utility animate-float { animation: float-y 6s ease-in-out infinite; }
+
+/* خلفية قسم الحلاقات */
+@keyframes services-stripes-drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(80px, 80px) rotate(0deg); }
+}
+@keyframes services-scissors-float {
+  0%, 100% { transform: translate(0, 0) rotate(var(--scissors-rotate, 0deg)); opacity: 0.18; }
+  33% { transform: translate(12px, -18px) rotate(calc(var(--scissors-rotate, 0deg) + 8deg)); opacity: 0.32; }
+  66% { transform: translate(-8px, 14px) rotate(calc(var(--scissors-rotate, 0deg) - 6deg)); opacity: 0.22; }
+}
+@keyframes services-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.06); opacity: 0.55; }
+}
+
+.services-bg-stripes {
+  background: repeating-linear-gradient(
+    -12deg,
+    transparent,
+    transparent 36px,
+    oklch(0.82 0.14 80 / 0.55) 36px,
+    oklch(0.82 0.14 80 / 0.55) 52px,
+    transparent 52px,
+    transparent 88px,
+    oklch(0.65 0.1 75 / 0.35) 88px,
+    oklch(0.65 0.1 75 / 0.35) 104px
+  );
+  animation: services-stripes-drift 48s linear infinite;
+}
+
+.services-bg-scissors {
+  --scissors-rotate: 0deg;
+  animation: services-scissors-float ease-in-out infinite;
+}
+
+.services-bg-ring {
+  animation: services-ring-pulse 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-bg-stripes,
+  .services-bg-scissors,
+  .services-bg-ring {
+    animation: none !important;
+  }
+}

@@ -1,53 +1,89 @@
-import { ExternalLink, Play } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef } from "react";
 import { Reveal } from "./Reveal";
-import { YoutubeThumbnail } from "./YoutubeThumbnail";
-import { galleryVideos, youtubeWatchUrl } from "@/data/videos";
+import { GalleryCutCard } from "./GalleryCutCard";
+import { galleryCuts } from "@/data/gallery-cuts";
+import { Button } from "@/components/ui/button";
+import { containerPad, sectionHeaderMb, sectionLead, sectionPad, sectionTitle } from "@/lib/layout";
 
 export function Gallery() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (dir: "prev" | "next") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = (first?.offsetWidth ?? 152) + 12;
+    el.scrollBy({ left: dir === "next" ? step : -step, behavior: "smooth" });
+  };
+
   return (
-    <section dir="rtl" className="py-28">
-      <div className="container mx-auto px-6">
+    <section id="gallery" dir="rtl" className={`${sectionPad} bg-gradient-to-b from-card/20 to-background`}>
+      <div className={containerPad}>
         <Reveal>
-          <div className="text-center mb-12">
+          <div className={`text-center ${sectionHeaderMb}`}>
             <span className="text-gold tracking-[0.3em] text-xs">معرض</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold">
+            <h2 className={sectionTitle}>
               لحظات من <span className="gradient-gold-text">صالوننا</span>
             </h2>
+            <p className={sectionLead}>
+              مرّر ليشوف أنواع القصات — صور حقيقية مع اسم كل خدمة. للتفاصيل والفيديوهات، افتح المعرض الكامل.
+            </p>
           </div>
         </Reveal>
-        <div className="grid md:grid-cols-3 gap-5">
-          {galleryVideos.map((v, i) => (
-            <Reveal key={v.id} delay={i * 0.1}>
-              <a
-                href={youtubeWatchUrl(v.id)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block aspect-video overflow-hidden rounded-2xl border border-border transition hover:border-gold/60"
-                aria-label={`مشاهدة ${v.title} على يوتيوب`}
-              >
-                <YoutubeThumbnail
-                  videoId={v.id}
-                  alt={v.title}
-                  fallbackIndex={i}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 bg-background/40 transition group-hover:bg-background/25" />
-                <span className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                  <span className="flex size-16 items-center justify-center rounded-full border-2 border-gold/80 bg-background/70 text-gold shadow-lg transition group-hover:scale-110 group-hover:bg-gold group-hover:text-primary-foreground">
-                    <Play className="size-7 fill-current mr-[-2px]" />
-                  </span>
-                  <span className="rounded-full bg-background/80 px-3 py-1 text-xs text-foreground/90">
-                    {v.title}
-                  </span>
-                  <span className="flex items-center gap-1 rounded-full bg-background/80 px-3 py-1 text-xs text-foreground/80 opacity-0 transition group-hover:opacity-100">
-                    <ExternalLink className="size-3" />
-                    يوتيوب
-                  </span>
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+
+        <Reveal delay={0.05}>
+          <div className="relative">
+            <div className="mb-3 flex items-center justify-between gap-2 px-0.5">
+              <span className="text-xs text-muted-foreground">اسحب لليسار أو لليمين</span>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scroll("prev")}
+                  className="flex size-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground/80 hover:border-gold/50 hover:text-gold transition"
+                  aria-label="التالي"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scroll("next")}
+                  className="flex size-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground/80 hover:border-gold/50 hover:text-gold transition"
+                  aria-label="السابق"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={scrollRef}
+              dir="rtl"
+              className="gallery-scroll flex flex-row gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-4 sm:-mx-6 lg:-mx-8 xl:-mx-12 2xl:-mx-16 px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16"
+            >
+              {galleryCuts.map((cut) => (
+                <GalleryCutCard key={cut.slug} cut={cut} variant="compact" />
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <div className="mt-8 flex justify-center">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 border-gold/50 text-gold hover:bg-gold/10 px-6"
+            >
+              <Link to="/gallery">
+                مشاهدة المزيد
+                <ArrowLeft className="mr-2 size-4" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

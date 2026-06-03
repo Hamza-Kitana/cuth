@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { addBooking } from "@/lib/site-store";
 import type { Barber, Service, WorkingHours } from "@/types/site";
+import { formatPrice } from "@/lib/currency";
 import { CheckCircle2, Calendar } from "lucide-react";
 
 export function BookingDialog({
@@ -75,7 +76,10 @@ export function BookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) setTimeout(reset, 300); }}>
-      <DialogContent dir="rtl" className="max-w-2xl bg-card border-gold/30">
+      <DialogContent
+        dir="rtl"
+        className="w-[calc(100%-1.25rem)] max-w-2xl max-h-[min(90dvh,720px)] overflow-y-auto bg-card border-gold/30 p-4 sm:p-6"
+      >
         {done ? (
           <div className="py-12 text-center">
             <CheckCircle2 className="size-16 text-emerald-500 mx-auto mb-4" />
@@ -88,14 +92,14 @@ export function BookingDialog({
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="text-2xl flex items-center gap-2">
+              <DialogTitle className="text-xl sm:text-2xl flex items-center gap-2 pr-8">
                 <Calendar className="size-6 text-gold" /> احجز موعدك
               </DialogTitle>
               <DialogDescription>اختر التاريخ، الوقت، والخدمة المناسبة لك</DialogDescription>
             </DialogHeader>
 
             <form onSubmit={submit} className="space-y-4 mt-2">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <Label>التاريخ</Label>
                   <Input type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} />
@@ -111,13 +115,13 @@ export function BookingDialog({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <Label>الخدمة</Label>
                   <Select value={serviceId} onValueChange={setServiceId}>
                     <SelectTrigger><SelectValue placeholder="اختر خدمة" /></SelectTrigger>
                     <SelectContent>
-                      {services.map((s) => <SelectItem key={s.id} value={s.id}>{s.name} — {Number(s.price)} ₪</SelectItem>)}
+                      {services.map((s) => <SelectItem key={s.id} value={s.id}>{s.name} — {formatPrice(s.price)}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
@@ -132,7 +136,7 @@ export function BookingDialog({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <Label>الاسم</Label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسمك الكامل" maxLength={100} />

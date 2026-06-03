@@ -38,8 +38,8 @@ function AuthPage() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-b from-background to-card/40">
-      <div className="w-full max-w-md p-8 rounded-2xl bg-card border border-gold/30 glow-gold">
+    <div dir="rtl" className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-8 safe-top safe-bottom bg-gradient-to-b from-background to-card/40">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-card border border-gold/30 glow-gold">
         <Link to="/" className="flex items-center gap-2 justify-center mb-6">
           <Scissors className="size-6 text-gold" />
           <span className="text-xl font-bold gradient-gold-text">صالون النخبة</span>
