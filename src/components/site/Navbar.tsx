@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
@@ -22,6 +23,8 @@ const sheetLinkClass =
 
 export function Navbar({ onBook }: { onBook: () => void }) {
   const live = useSiteState();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -32,6 +35,8 @@ export function Navbar({ onBook }: { onBook: () => void }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const solid = !isHome || scrolled;
+
   const closeAnd = (fn?: () => void) => {
     setOpen(false);
     fn?.();
@@ -41,15 +46,15 @@ export function Navbar({ onBook }: { onBook: () => void }) {
     <header
       dir="rtl"
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 safe-top ${
-        scrolled ? "bg-background/90 backdrop-blur-xl border-b border-border/60 py-2.5 sm:py-3" : "bg-transparent py-3 sm:py-5"
+        solid ? "bg-background/90 backdrop-blur-xl border-b border-border/60 py-2.5 sm:py-3" : "bg-transparent py-3 sm:py-5"
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3 shrink-0">
-          <a href="#top" className="flex min-w-0 items-center gap-2">
+          <Link to="/" className="flex min-w-0 items-center gap-2">
             <Scissors className="size-5 sm:size-6 text-gold shrink-0" />
             <span className="text-base sm:text-xl font-bold gradient-gold-text truncate">صالون النخبة</span>
-          </a>
+          </Link>
           <ShopOpenBadge hours={live.hours} compact className="inline-flex shrink-0" />
         </div>
 

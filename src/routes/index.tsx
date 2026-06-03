@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { siteData } from "@/data/site";
 import { useSiteState } from "@/hooks/use-site-state";
-import { Navbar } from "@/components/site/Navbar";
+import { useBooking } from "@/contexts/booking";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
 import { Services } from "@/components/site/Services";
@@ -11,7 +12,6 @@ import { LiveStatus } from "@/components/site/LiveStatus";
 import { Gallery } from "@/components/site/Gallery";
 import { Location } from "@/components/site/Location";
 import { Footer } from "@/components/site/Footer";
-import { BookingDialog } from "@/components/site/BookingDialog";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -28,27 +28,43 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const live = useSiteState();
-  const [bookOpen, setBookOpen] = useState(false);
-  const onBook = () => setBookOpen(true);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <Navbar onBook={onBook} />
-      <Hero onBook={onBook} />
+    <SiteLayout home showFooter={false}>
+      <HomeSections status={live.status} hours={live.hours} />
+      <Footer />
+    </SiteLayout>
+  );
+}
+
+function HomeSections({
+  status,
+  hours,
+}: {
+  status: ReturnType<typeof useSiteState>["status"];
+  hours: ReturnType<typeof useSiteState>["hours"];
+}) {
+  const { openBooking } = useBooking();
+  const hash = useRouterState({ select: (s) => s.location.hash });
+
+  useEffect(() => {
+    const id = hash.replace("#", "");
+    if (!id) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [hash]);
+
+  return (
+    <>
+      <Hero onBook={openBooking} />
       <About />
-      <Services services={siteData.services} onBook={onBook} />
+      <Services services={siteData.services} onBook={openBooking} />
       <Barbers barbers={siteData.barbers} />
-      <LiveStatus status={live.status} hours={live.hours} />
+      <LiveStatus status={status} hours={hours} />
       <Gallery />
       <Location />
-      <Footer />
-      <BookingDialog
-        open={bookOpen}
-        onOpenChange={setBookOpen}
-        services={siteData.services}
-        barbers={siteData.barbers}
-        hours={live.hours}
-      />
-    </div>
+    </>
   );
 }
