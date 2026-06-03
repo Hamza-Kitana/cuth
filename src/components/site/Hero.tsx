@@ -37,16 +37,16 @@ function HeroVideoBackground({ scale }: { scale: MotionValue<number> }) {
         src={poster}
         alt=""
         aria-hidden
-        className="absolute inset-0 h-full w-full scale-110 object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
         fetchPriority="high"
       />
 
       {showVideo && (
         <div className="absolute inset-0 overflow-hidden bg-black">
-          {/* 16:9 cover — overscaled so wide screens stay edge-to-edge */}
+          {/* فيديو 16:9 أصلي — cover بدون تكبير مبالغ */}
           <iframe
             title="خلفية صالون الحلاقة"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[56.25vw] min-h-[140vh] w-[100vw] min-w-[250vh] max-w-none -translate-x-1/2 -translate-y-1/2 scale-[1.2] origin-center"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-full min-w-[177.78vh] -translate-x-1/2 -translate-y-1/2"
             src={heroVideoSrc(HERO_VIDEO_ID)}
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -69,7 +69,7 @@ export function Hero({ onBook }: { onBook: () => void }) {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   return (
-    <section ref={ref} id="top" dir="rtl" className="relative h-[110svh] min-h-[720px] w-full overflow-hidden">
+    <section ref={ref} id="top" dir="rtl" className="relative h-screen min-h-[100svh] w-full overflow-hidden">
       <HeroVideoBackground scale={scale} />
 
       <motion.div

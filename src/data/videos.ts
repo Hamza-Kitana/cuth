@@ -1,7 +1,7 @@
 /** معرّفات فيديوهات يوتيوب عامة ومتاحة للتضمين */
 
-/** فيديو قصير مناسب كخلفية (حلاقة / تحويل مظهر) */
-export const HERO_VIDEO_ID = "b_qlX8TxEM8";
+/** خلفية Hero — B-roll سينمائي 16:9 (صالون حلاقة، مُصوَّر أفقي) */
+export const HERO_VIDEO_ID = "-FnrCZJw6TE";
 
 export const galleryVideos = [
   { id: "b_qlX8TxEM8", title: "تحويل مظهر كامل" },
